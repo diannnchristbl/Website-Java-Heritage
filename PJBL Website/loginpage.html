@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Java Heritage (Full Page)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ======================================= */
+        /* BASE STYLES DAN FULL PAGE CONTAINER */
+        /* ======================================= */
+        body {
+            font-family: 'Golos Text', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Pastikan body mengisi seluruh viewport */
+            min-height: 100vh;
+            display: flex; /* Memungkinkan .login-container mengisi seluruh body */
+        }
+        h2, p {
+            font-family: 'Golos Text', sans-serif;
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        
+        .login-container {
+            display: flex;
+            width: 100vw; /* Mengisi seluruh lebar viewport */
+            height: 100vh; /* Mengisi seluruh tinggi viewport */
+            overflow: hidden; /* Mencegah scroll yang tidak perlu */
+            /* Properti seperti max-width dan box-shadow dihilangkan */
+        }
+
+        /* ======================================= */
+        /* KOLOM KIRI: BACKGROUND IMAGE */
+        /* ======================================= */
+        .background-side {
+            flex: 1; 
+            position: relative;
+            background-image: url('Image/Container.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+        }
+
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .logo img {
+           
+            height: 55px; 
+            width: auto;
+        }
+
+
+        
+        .login-form-side {
+            flex: 0.8; /* Ambil 50% lebar */
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: relative;
+            background-color: white; 
+            box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .form-content {
+            max-width: 400px;
+            width: 100%;
+            margin: auto; 
+            padding: 20px 0; /* Tambahkan sedikit padding vertikal untuk tampilan yang lebih baik */
+        }
+
+        /* ======================================= */
+        /* TEXT DAN INPUT FORM */
+        /* (Styling ini tetap sama) */
+        /* ======================================= */
+        .welcome-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            color: #1a1a1a;
+            text-align: center;
+            
+        }
+
+        .welcome-title strong {
+            color: #000;
+        }
+
+        .tagline {
+            color: #666;
+            margin-top: 0;
+            margin-bottom: 40px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        /* Opsi Ingat Saya dan Lupa Password */
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 0.85rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            color: #555;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+            width: auto;
+            margin-bottom: 0;
+        }
+
+        .forgot-password {
+            color: #777;
+        }
+
+        .forgot-password:hover {
+            color: #000;
+        }
+
+        /* Tombol Login Utama */
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .login-button:hover {
+            background-color: #333;
+        }
+
+        /* Garis Pemisah Login Instan */
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .divider p {
+            display: inline-block;
+            background-color: white;
+            padding: 0 15px;
+            color: #999;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            border-top: 1px solid #ddd;
+            z-index: 1;
+        }
+
+        /* Social Media Login */
+        .social-login {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .social-button {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            background-color: transparent;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .social-button:hover {
+            background-color: #f7f7f7;
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+        }
+
+
+        /* ======================================= */
+        /* MEDIA QUERY (RESPONSIVE) */
+        /* ======================================= */
+        @media (max-width: 992px) {
+            .login-container {
+                flex-direction: column;
+                height: auto; /* Biarkan tinggi menyesuaikan konten */
+                width: 100vw;
+            }
+
+            .background-side {
+                height: 250px;
+                width: 100%;
+                /* Hapus border-radius karena sekarang full width */
+                border-radius: 0; 
+            }
+            
+            .login-form-side {
+                padding: 30px;
+                width: 100%;
+            }
+
+            .form-content {
+                margin: 0;
+                max-width: none;
+            }
+
+            .social-login {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="background-side">
+            <div class="logo">
+                <img src="Image/logo baurn.png" alt="Java Heritage Logo">
+            </div>
+        </div>
+
+        <div class="login-form-side">
+            
+            <div class="back-arrow">
+               <a href="beranda.html"><img src="Image/Group 6.svg" alt="Back Arrow" style="width:36px; height:36px;"></a>
+               
+            </div>
+
+            <div class="form-content">
+                <h2 class="welcome-title"><b>Selamat datang di Java Heritage!</b></h2>
+                <p class="tagline">Eksplore berbagai budaya di pulau jawa</p>
+                
+                <form>
+                    <label for="email">Email mu</label>
+                    <input type="email" id="email" name="email" placeholder="Example@gmail.com" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    
+                    <div class="options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember" name="remember">
+                            <label for="remember">Ingat saya</label>
+                        </div>
+                        <a href="#" class="forgot-password">Lupa Password?</a>
+                    </div>
+
+                    <button type="submit" class="login-button">Login</button>
+                </form>
+
+                <div class="divider">
+                    <p>Login Instan</p>
+                </div>
+
+                <div class="social-login">
+                    <button class="social-button google">
+                        <img src="Image/google.svg" alt="Google Icon" class="social-icon">
+                        Login dengan google
+                    </button>
+                    <button class="social-button facebook">
+                        <img src="Image/Facebook.svg" alt="Facebook Icon" class="social-icon">
+                        Login dengan facebook
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

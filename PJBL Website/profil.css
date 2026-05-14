@@ -1,0 +1,410 @@
+/* ==================================== */
+/* GAYA DASAR DAN GLOBAL LAYOUT */
+/* ==================================== */
+body {
+    background-color: #f7f7f7; 
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Container utama untuk membatasi lebar konten (Header, Main, Footer) */
+.page-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Flex grow agar konten utama mengisi ruang antara Header dan Footer */
+.content-wrap {
+    flex-grow: 1;
+}
+
+/* ==================================== */
+/* HEADER NAVIGASI ATAS */
+/* ==================================== */
+.top-header {
+    background-color: white;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    align-items: center;
+}
+
+.logo-text {
+    color: #d35400; /* Warna oranye pada logo */
+    margin-left: 5px;
+}
+
+.nav-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 30px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #d35400;
+}
+
+.nav-links li:nth-child(3) a { /* Galeri yang aktif */
+    color: #d35400;
+    border-bottom: 2px solid #d35400;
+    padding-bottom: 3px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    margin-left: 30px;
+}
+
+.user-avatar-nav {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #eee;
+    margin-right: 5px;
+    /* Placeholder gambar user */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#f0f0f0"/><text x="50" y="65" font-size="50" text-anchor="middle" fill="#666">👤</text></svg>');
+    background-size: cover;
+}
+
+/* ==================================== */
+/* KONTEN UTAMA AKUN SAYA */
+/* ==================================== */
+.account-page-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 50px 0; /* Padding atas dan bawah */
+}
+
+/* Struktur Konten Akun Saya */
+.account-content {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-content header {
+    background-color: transparent; 
+    padding: 0 0 20px 0;
+    border-bottom: none;
+}
+
+.account-content header h1 {
+    font-size: 24px;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: white; 
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 8px; /* Radius penuh untuk sidebar */
+    margin-right: 20px; 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); /* Bayangan lebih jelas untuk sidebar */
+    height: auto;
+    min-height: 500px;
+}
+
+.settings-label {
+    font-size: 14px;
+    color: #888;
+    padding: 0 30px;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li a {
+    display: block;
+    padding: 10px 30px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sidebar li.active a {
+    background-color: #f0f0f0; 
+    color: #333;
+    font-weight: bold;
+}
+
+.logout {
+    padding: 20px 30px;
+    text-align: left;
+}
+
+.logout-link {
+    color: #e53935; 
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.profile-content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    padding: 0;
+    flex-grow: 1;
+}
+
+.profile-header {
+    background: linear-gradient(to right, #ff8c00, #ff4500);
+    padding: 25px;
+    padding-bottom: 90px;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    min-height: 80px; 
+    color: white; 
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    position: absolute; 
+    bottom: 25px; 
+    left: 25px;
+}
+
+.avatar-container {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: white; 
+    border: 3px solid white; 
+    margin-right: 15px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Placeholder gambar kucing */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#f0f0f0"/><text x="50" y="65" font-size="50" text-anchor="middle" fill="#666">😺</text></svg>');
+    background-size: cover;
+}
+
+.username-info {
+    display: flex;
+    align-items: center;
+}
+
+.username-info span {
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 8px;
+    color: white; 
+}
+
+.edit-icon-header {
+    font-size: 14px; 
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.9);
+    position: relative;
+    top: 2px;
+}
+
+.edit-profile-btn {
+    background-color: #333; 
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px; 
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    position: absolute; 
+    top: 25px; 
+    right: 25px;
+}
+
+.profile-details-card {
+    padding: 30px;
+    margin-top: -50px; 
+    position: relative;
+    z-index: 10; 
+    background-color: white; 
+    border-radius: 0 0 8px 8px; 
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    color: #333; 
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-field {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 15px; 
+    background-color: white; 
+}
+
+.input-field input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    padding: 0;
+    background-color: transparent;
+    color: #333;
+}
+
+.input-field .edit-icon-field {
+    font-size: 16px;
+    color: #555;
+    cursor: pointer;
+    padding-left: 10px;
+}
+
+/* ==================================== */
+/* FOOTER */
+/* ==================================== */
+.footer {
+    background-color: white;
+    padding: 40px 0 20px 0;
+    border-top: 1px solid #eee;
+    margin-top: 50px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: 30px;
+}
+
+.footer-logo h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.footer-logo p, .footer-logo a {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.footer-logo i { /* Untuk ikon (jika menggunakan FontAwesome) */
+    margin-right: 8px;
+    color: #d35400;
+}
+
+.footer-section h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.footer-section h3::after { /* Garis oranye di bawah judul footer */
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 40px;
+    height: 2px;
+    background-color: #d35400;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section li {
+    margin-bottom: 8px;
+}
+
+.footer-section a {
+    font-size: 13px;
+    color: #777;
+}
+
+.social-media a {
+    font-size: 20px;
+    margin-right: 15px;
+    color: #d35400;
+}
+
+/* Sub Footer */
+.sub-footer {
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    text-align: left;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+.sub-footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}

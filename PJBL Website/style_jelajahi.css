@@ -1,0 +1,611 @@
+/* ==================================== */
+/* 1. RESET DAN FONT DASAR               */
+/* ==================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f9;
+    color: #212427;
+}
+
+h2, h3 {
+    font-family: 'Golos Text', sans-serif;
+    color: #212427;
+    margin-bottom: 15px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==================================== */
+/* 2. HEADER DAN NAVIGASI               */
+/* ==================================== */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px 5%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.logo img {
+    height: 35px;
+    width: auto;
+}
+
+nav .navbar ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav .navbar ul li {
+    margin-left: 20px;
+}
+
+nav .navbar ul li a {
+    padding: 8px 10px;
+    transition: color 0.3s;
+    font-weight: 600;
+}
+
+nav .navbar ul li a:hover {
+    color: #FF7F54; 
+}
+
+.btn-signup button {
+    background: linear-gradient(45deg, #F72B2B, #FF7F50);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s;
+    margin-left: 30px;
+}
+
+.btn-signup button:hover {
+    background-color: #FF7F54;
+}
+
+/* ==================================== */
+/* 3. SECTION JELAJAHI (LAYOUT UTAMA)   */
+/* ==================================== */
+
+.hero-jelajahi {
+    height: 80vh; 
+    min-height: 500px;
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center; 
+    position: relative; 
+    overflow: hidden;
+    padding-left: 10%; 
+}
+
+
+.hero-jelajahi::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 130%;
+    height: 100%;
+    background-image: url('Image/Gemini_Generated_Image_itm5veitm5veitm5.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(0, 0, 0, 0.4); 
+    mix-blend-mode: multiply;
+    z-index: 1;
+}
+
+.hero-content, .search-bar {
+    position: relative;
+    z-index: 2;
+    color: white;
+    
+}
+
+.hero-content {
+    margin-bottom: 20px;
+    padding: 0; 
+    width: 100%;
+    max-width: 600px; 
+    text-align: left; 
+}
+
+.hero-title {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 3em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-top: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 50px; 
+    padding: 0;    
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;  
+    overflow: hidden; 
+}
+
+.hero-overlay { 
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start; 
+}
+.jelajahi {
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.jelajahi > .search {
+    display: flex;
+    justify-content: space-between; 
+    margin-bottom: 20px;
+    padding-bottom: 0; 
+    border-bottom: none; 
+}
+
+
+.jelajahi > .search h2 {
+    font-size: 2.5em;
+    margin: 0; 
+    flex-shrink: 0; 
+    color: black;   
+    display: inline-block; 
+    padding-bottom: 0; 
+    border-bottom: none; 
+    margin-right: 30px; 
+}
+
+
+.search-field-wrapper { 
+   
+    position: relative;
+    flex-grow: 1; 
+    max-width: 500px; 
+    border: none;
+}
+
+
+.search-bar input[type="text"] {
+    border: none;
+    outline: none;
+    flex-grow: 1;  
+    padding: 10px 20px 10px 60px;   
+    font-size: 1em;
+    font-family: 'Nunito Sans', sans-serif;
+    color: #333;
+}
+
+
+.search-bar input[type="text"]:focus {
+    box-shadow: none;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;   
+    transform: translateY(-50%);
+    width: 30px; 
+    height: 30px;
+    fill: #888; 
+    pointer-events: none; 
+    z-index: 10;
+}
+
+.jelajahi h3,
+.jelajahi h2:not(.search h2) { 
+    font-size: 1.8em;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+/* ==================================== */
+/* 4. LAYOUT CARDS (Menggunakan Grid)   */
+/* ==================================== */
+
+
+
+
+.Populer-cards,
+.Terbaru-cards {
+    -ms-overflow-style: none;  
+    scrollbar-width: none;     
+}
+
+
+
+.card {
+    background-color: none;
+    border-radius: 5px;
+    overflow: auto;
+    width: 150%;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card-profile {
+    position: absolute; 
+    bottom: 2px; 
+    right: 15px; 
+    display: flex; 
+    align-items: center; 
+    gap: 3px; 
+    
+}
+.card-profile .username {
+    font-size: 0.85rem;
+    color: #666; 
+    font-weight: 500;
+    margin: 0; 
+    padding-top: 20px;
+}
+.card-profile .profile-picture {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; 
+    object-fit: cover; 
+    
+    
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.card h3 {
+    font-size: 1.3em;
+    margin: 15px 15px 5px 15px;
+    color: #000000;
+}
+
+.card p {
+    font-size: 0.9em;
+    padding: 0 15px 15px 15px;
+    color: #666;
+    justify-content: center;
+}
+
+.Populer-cards-wrapper  {
+    position: relative; 
+    display: flex; 
+    align-items: center; 
+    padding: 0 40px; 
+}
+
+.Populer-cards {
+    display: flex;
+    gap: 20px;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    flex-grow: 1;
+    padding: 10px 0;
+
+}
+
+.Populer-cards::-webkit-scrollbar, .Terbaru-cards::-webkit-scrollbar {
+    display: none;
+}
+.Terbaru-cards-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+}
+.card-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.Terbaru-cards {
+    display: flex;
+    gap: 20px;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    flex-grow: 1;
+    padding: 10px 0;
+    width: 110%;
+
+}
+
+.arrow {
+    border-radius: 100%;
+    color: white;
+    font-size: 1.5rem;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 10;
+    pointer-events: auto;
+
+
+}
+
+.card-arrow .left img,
+.card-arrow .right img {
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    border-radius: 100%;
+}
+
+.card-arrow .left {
+    margin-left: -90px;
+}
+
+.card-arrow .right {
+    margin-right: -5px;
+}
+
+.Populer-cards .card, .Terbaru-cards .card {
+    flex-shrink: 0;
+    width: 300px;
+
+}
+
+.Terbaru-card-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.Terbaru-card-arrow .kiri img,
+.Terbaru-card-arrow .kanan img {
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    border-radius: 100%;
+}
+.Terbaru-card-arrow .kiri {
+    margin-left: -90px;
+}
+.Terbaru-card-arrow .kanan {
+    margin-right: -5px;
+
+}
+
+
+
+footer {
+    background-color: white;
+    color: #333;
+    padding: 30px 5%;
+    border-top: 1px solid #ddd;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    text-size-adjust: 12px;
+}
+
+.footer-top-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 40px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.footer-logo img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-column h4 {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 1.1em;
+    color: black;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #FF7F54;
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.footer-column a {
+    color: #666;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #FF7F54;
+}
+
+.footer-column.kontak {
+    flex: 1.5;
+    max-width: 300px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.contact-info .icon {
+    font-size: 1.2em;
+    margin-right: 10px;
+    line-height: 1.5;
+}
+
+.footer-column.social-media ul {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-column.social-media ul li {
+    margin-bottom: 0;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.login-admin {
+    background-color: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.login-admin:hover {
+    background-color: #111;
+}
+
+@media (max-width: 992px) {
+    .footer-top-wrapper {
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    .footer-column {
+        flex: 0 1 calc(50% - 20px);
+        margin-bottom: 20px;
+    }
+    .footer-column.kontak {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-top-wrapper {
+        flex-direction: column;
+    }
+    .footer-column {
+        flex: 1 1 100%;
+        min-width: auto;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .login-admin {
+        order: -1;
+    }
+}
+
+.jelajahi > .card {
+    margin: 15px auto;
+    width: calc((100% - 90px) / 4);
+}
+
+
+@media (max-width: 992px) {
+    header {
+        padding: 10px 3%;
+    }
+
+    .Populer-cards,
+    .Terbaru-cards {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: row;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav .navbar ul {
+        flex-direction: row;
+    }
+
+    nav .navbar ul li {
+        margin: 5px 0;
+    }
+
+    .Populer-cards,
+    .Terbaru-cards {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}

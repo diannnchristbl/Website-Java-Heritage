@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAYA HERITAGE - Galeri Warisan Budaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Reset & Setup --- */
+        :root {
+            /* Disesuaikan lebih dekat dengan warna di screenshot */
+            --primary-color: #A0522D; /* Sienna (sedikit lebih cokelat dari #A52A2A) */
+            --secondary-color: #E9967A; /* Dark Salmon (Lebih gelap dan lebih lembut dari #FFA07A) */
+            --text-color: #333;
+            --light-bg: #EAEAEA; /* Abu-abu terang (lebih terang sedikit dari #F5F5F5) */
+            --dark-bg: #1F1F1F; /* Hitam sangat gelap untuk footer */
+            --footer-text: #fff;
+            --gray-text: #666;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-speed), opacity var(--transition-speed);
+        }
+
+        header {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px 5%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.logo img {
+    height: 35px;
+    width: auto;
+}
+
+nav .navbar ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav .navbar ul li {
+    margin-left: 20px;
+}
+
+nav .navbar ul li a {
+    padding: 8px 10px;
+    transition: color 0.3s;
+    font-weight: 600;
+}
+
+nav .navbar ul li a:hover {
+    color: #FF7F54; 
+}
+
+.btn-signup button {
+    background: linear-gradient(45deg, #F72B2B, #FF7F50);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s;
+    margin-left: 30px;
+}
+
+.btn-signup button:hover {
+    background-color: #FF7F54;
+}
+
+        /* --- Hero Section & Main Gallery Header --- */
+        .hero {
+            padding: 80px 5% 40px 15%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background-color: #f5f5f5;
+            font-family: 'Golos Text', sans-serif;
+        }
+
+        .hero-text h1 {
+            font-size: 3em;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .hero-text span {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 5px; /* Disesuaikan sedikit */
+        }
+
+        .hero-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 600px;
+            /* Memastikan rasio/ukuran hero gallery sesuai */
+            width: 50%;
+            margin-bottom: 40px; 
+        }
+
+        .hero-gallery img {
+            width: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Shadow lebih ringan */
+            transition: transform var(--transition-speed) ease-in-out;
+            aspect-ratio: 1/1; /* Agar sub-images kotak */
+        }
+        
+        .hero-gallery .main-img, .hero-gallery .side-img-top {
+            aspect-ratio: auto; /* Menonaktifkan aspect-ratio untuk gambar utama/samping */
+        }
+
+
+        .hero-gallery img:hover {
+            transform: scale(1.02); /* Skala interaktif lebih halus */
+            z-index: 5;
+        }
+
+        .hero-gallery .main-img {
+            grid-column: span 2;
+            grid-row: span 1;
+            height: 200px; /* Tinggi spesifik */
+        }
+
+        .hero-gallery .side-img-top {
+            grid-column: 3;
+            grid-row: 1 / 3;
+            height: 410px; /* Tinggi gabungan 2 baris + 10px gap */
+        }
+
+        .hero-gallery .sub-img-left, .hero-gallery .sub-img-center {
+            height: 200px; /* Tinggi spesifik */
+        }
+
+        /* --- Main Content Gallery --- */
+        .main-gallery {
+            padding: 50px 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            /* Disesuaikan agar minimal width lebih besar, mendekati layout screenshot */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            grid-auto-rows: 250px; /* Menentukan tinggi baris default agar grid lebih seragam */
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05); /* Zoom interaktif lebih ringan */
+            filter: brightness(0.95); /* Efek gelap lebih halus */
+        }
+
+        /* Mengatur span untuk item gallery agar mirip dengan grid di screenshot */
+        /* Menggunakan nth-child bisa sedikit tidak stabil, namun ini adalah cara paling CSS-native */
+        .gallery-item:nth-child(1) { grid-column: span 2; }
+        .gallery-item:nth-child(4) { grid-row: span 2; }
+        .gallery-item:nth-child(7) { grid-column: span 2; }
+        .gallery-item:nth-child(10) { grid-row: span 1; } 
+        /* Item 13 tidak perlu span 2 lagi di layout 4 kolom yang responsif */
+        /* .gallery-item:nth-child(13) { grid-column: span 2; } */
+        .gallery-item:nth-child(14) { grid-column: span 2; } 
+        .gallery-item:nth-child(17) { grid-column: span 2; }
+        .gallery-item:nth-child(9) { 
+    grid-column: span 1; 
+}
+.gallery-item:nth-child(11) { 
+    grid-column: span 1; 
+}
+.gallery-item:nth-child(12) { 
+    grid-column: span 1; 
+}
+.gallery-item:nth-child(13) { 
+    grid-column: span 2; 
+}
+.gallery-item:nth-child(16) { 
+    grid-column: span 2; 
+}
+.gallery-item:nth-child(18) { 
+    grid-column: span 1;
+}
+.gallery-item:nth-child(19) { 
+    grid-column: span 2;
+}
+
+
+
+
+        footer {
+    background-color: white;
+    color: #333;
+    padding: 30px 5%;
+    border-top: 1px solid #ddd;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    text-size-adjust: 12px;
+}
+
+.footer-top-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 40px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.footer-logo img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-column h4 {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 1.1em;
+    color: black;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #FF7F54;
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.footer-column a {
+    color: #666;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #FF7F54;
+}
+
+.footer-column.kontak {
+    flex: 1.5;
+    max-width: 300px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.contact-info .icon {
+    font-size: 1.2em;
+    margin-right: 10px;
+    line-height: 1.5;
+}
+
+.footer-column.social-media ul {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-column.social-media ul li {
+    margin-bottom: 0;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.login-admin {
+    background-color: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.login-admin:hover {
+    background-color: #111;
+}
+
+@media (max-width: 992px) {
+    .footer-top-wrapper {
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    .footer-column {
+        flex: 0 1 calc(50% - 20px);
+        margin-bottom: 20px;
+    }
+    .footer-column.kontak {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-top-wrapper {
+        flex-direction: column;
+    }
+    .footer-column {
+        flex: 1 1 100%;
+        min-width: auto;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .login-admin {
+        order: -1;
+    }
+}
+
+.jelajahi > .card {
+    margin: 15px auto;
+    width: calc((100% - 90px) / 4);
+}
+
+
+@media (max-width: 992px) {
+    header {
+        padding: 10px 3%;
+    }
+
+    .Populer-cards,
+    .Terbaru-cards {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: row;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav .navbar ul {
+        flex-direction: row;
+    }
+
+    nav .navbar ul li {
+        margin: 5px 0;
+    }
+
+    .Populer-cards,
+    .Terbaru-cards {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+    <div class="logo">
+        <a href="Home.html"><img src="Image/Group 20.png" alt="Logo JAVA HERITAGE"></a>
+    </div>
+    <nav>
+        <div class="navbar">
+            <ul>
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Jelajahi.html">Jelajahi</a></li>
+                <li><a href="Galeri.html">Galeri</a></li>
+                <li><a href="Tentang kami.html">Tentang Kami</a></li>
+                <div class="btn-signup">
+            <a href="signuppage.html"><button>Sign Up</button></a>
+            </div>
+            </ul>
+        </div>
+        
+           
+    </nav>
+</header>
+    <section class="hero">
+        <div class="hero-text">
+            <span>Galeri</span>
+            <h1>Warisan Budaya</h1>
+        </div>
+        <div class="hero-gallery">
+            <img src="https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1106" alt="Candi Prambanan" class="main-img">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Menari_Topeng_Malang.jpg/1200px-Menari_Topeng_Malang.jpg" alt="Tari Bali" class="side-img-top">
+            <img src="https://images.unsplash.com/photo-1543874835-ad7d64196a07?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074" alt="Motif Batik" class="sub-img-left">
+            <img src="https://images.unsplash.com/photo-1575821705710-699aba09c208?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" alt="Patung Kuno" class="sub-img-center">
+        </div>
+    </section>
+
+    <main class="main-gallery">
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="Image/Gemini_Generated_Image_itm5veitm5veitm5.png" alt="Candi Prambanan"></div>
+            <div class="gallery-item"><img src="https://borobudur.injourneydestination.id/wp-content/uploads/2024/11/destination-info-bg.jpeg" alt="Gerbang Candi"></div>
+            <div class="gallery-item"><img src="https://cdn1-production-images-kly.akamaized.net/aVdxPF-iwBPndjWMXhJGt2f0csQ=/1200x900/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/1007116/original/028577700_1443707050-Batik-Mega-Mendung.jpg" alt="Candi di antara Daun"></div>
+
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1543874911-320748e4c335?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074" alt="Stupa Borobudur"></div>
+            <div class="gallery-item"><img src="https://cdn1.katadata.co.id/media/images/thumb/2021/09/29/Rumah_Joglo-2021_09_29-11_42_33_f0b90c7b14a7f22b2417ca18fcf3a128_960x640_thumb.jpg" alt="Proses Batik Tulis"></div>
+            <div class="gallery-item"><img src="https://radarmukomuko.bacakoran.co/upload/ad92437c704e23cab3d2d967d837b537.jpg" alt="Denah Candi"></div>
+            <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Candi_Singosari_B.JPG" alt="Motif Batik Klasik"></div>
+
+            <div class="gallery-item"><img src="https://asset.kompas.com/crops/VpXXfXOFR6F9T70pJ08HZZUjPOk=/0x0:0x0/750x500/data/photo/buku/63072e6009aaa.jpg" alt="Wanita Membatik"></div>
+            <div class="gallery-item"><img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/01gf0aqdz8fsfn5b94s2hgpej8.jpg" alt="Pengrajin Batik"></div>
+            <div class="gallery-item"><img src="https://statik.tempo.co/data/2014/12/10/id_350822/350822_650.jpg" alt="Rumah Adat"></div>
+
+            <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Menari_Topeng_Malang.jpg/1200px-Menari_Topeng_Malang.jpg" alt="Pernikahan Adat"></div>
+            <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQErS6Qjv61JrwH6sIn_DUjqIdRU1GlHbSICA&s" alt="Patung Buddha"></div>
+            <div class="gallery-item"><img src="https://asset.kompas.com/crops/cLcSGdHvqUmZizgPp1nKDkoCmiQ=/149x66:1131x720/1200x800/data/photo/2021/04/21/6080375496677.jpg" alt="Tarian Adat"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1586319826907-1ff4aadbaddc?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2070" alt="Kain Geometris"></div>
+            
+            <div class="gallery-item"><img src="https://imgcdn.espos.id/@espos/images/2024/12/20241223122626-pertunjukan-reog-1.jpg" alt="Tari Reog"></div>
+            <div class="gallery-item"><img src="https://bimasbuddha.kemenag.go.id/borobudur/360/pictures/4.jpg" alt="Kelompok Reog"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1672716912554-c23ba8fac4ce?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="Ukiran Kayu"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1543874835-ad7d64196a07?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074" alt="Display Kerajinan"></div>
+
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1645699822985-5b3389ff5b58?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=685" alt="Batik Warna-warni"></div>
+            <div class="gallery-item"><img src="https://assets.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/2022/12/08/988257732.png" alt="Kain Gantung"></div>
+            <div class="gallery-item"><img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/227/2024/02/12/foto-web-6-1930180072.png" alt="Kain Gantung"></div>
+            <div class="gallery-item"><img src="https://asset.kompas.com/crops/MzJL1yOWsBNBjPs4s7g_RPagNKc=/0x199:2396x1797/1200x800/data/photo/2023/01/23/63ce57acc8ad4.jpg" alt="Kain Gantung"></div>
+           
+            
+        </div>
+    </main>
+
+    <footer>
+    <div class="footer-top-wrapper">
+        <div class="footer-column kontak">
+            <div class="footer-logo">
+                <img src="Image/Group 20.png" alt="Logo JAVA HERITAGE">
+            </div>
+            <h4>Kontak</h4>
+            <p class="contact-info">
+                <span class="icon">📍</span> Jl. Tanimbar No. 22, Kelurahan Kasin, Kecamatan Klojen, Kota Malang, Jawa Timur.
+            </p>
+            <p class="contact-info">
+                <span class="icon">📧</span> <a href="mailto:javaheritageid@gmail.com">javaheritageid@gmail.com</a>
+            </p>
+            <p class="contact-info">
+                <span class="icon">📞</span> +62 857 3069 2590
+            </p>
+        </div>
+
+        <div class="footer-column beranda">
+            <h4>Beranda</h4>
+            <ul>
+                <li><a href="#">Pentingnya warisan budaya</a></li>
+                <li><a href="#">Profil</a></li>
+                <li><a href="#">Highlight</a></li>
+                <li><a href="#">Kategori</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column jelajahi-links">
+            <h4>Jelajahi</h4>
+            <ul>
+                <li><a href="#">Artikel</a></li>
+                <li><a href="#">Ulasan</a></li>
+                <li><a href="#">Pencarian</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column galeri-links">
+            <h4>Galeri</h4>
+            <ul>
+                <li><a href="#">Foto-foto warisan budaya</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column tentang-kami">
+            <h4>Tentang Kami</h4>
+            <ul>
+                <li><a href="#">Visi dan Misi</a></li>
+                <li><a href="#">Tujuan</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column social-media">
+            <h4>Social Media</h4>
+            <ul>
+                <li><a href="#"><img src="Image/instagram.svg" alt="Instagram" class="social-icon"></a></li>
+                <li><a href="#"><img src="Image/youtube.svg" alt="Youtube" class="social-icon"></a></li>
+                <li><a href="#"><img src="Image/Facebook.svg" alt="Facebook" class="social-icon"></a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2024 JAVA HERITAGE. All rights reserved.</p>
+        <a href="#" class="login-admin">Login Admin</a>
+    </div>
+</footer>
+
+</body>
+</html>

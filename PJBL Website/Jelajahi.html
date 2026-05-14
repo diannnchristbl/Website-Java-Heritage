@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVA HERITAGE - Jelajahi Warisan budaya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style_jelajahi.css">
+</head>
+<body>
+ <header>
+    <div class="logo">
+        <a href="Home.html"><img src="Image/Group 20.png" alt="Logo JAVA HERITAGE"></a>
+    </div>
+    <nav>
+        <div class="navbar">
+            <ul>
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Jelajahi.html">Jelajahi</a></li>
+                <li><a href="Galeri.html">Galeri</a></li>
+                <li><a href="Tentang kami.html">Tentang Kami</a></li>
+                <div class="btn-signup">
+            <a href="signuppage.html"><button>Sign Up</button></a>
+            </div>
+            </ul>
+        </div>
+        
+           
+    </nav>
+</header>
+<section class="hero-jelajahi" id="jelajahi">
+    <div class="hero-overlay"> <div class="hero-content">
+            <h1 class="hero-title">JELAJAHI BERBAGAI ARTIKEL<br>
+                WARISAN BUDAYA JAWA
+            </h1>
+            
+        </div>
+       <div class="search-bar"> 
+ <img src="Image\search.svg" alt="Cari" class="search-icon">
+  <input type="text" placeholder="Cari berdasarkan...">
+ </div>
+    </div>
+</section>
+<section class="jelajahi">
+    <div class="search">
+    <h2>Jelajahi Warisan Budaya</h2>
+</div>
+    </div>
+    <h2>Populer</h2>
+    <div class="Populer-cards-wrapper">
+    <div class="Populer-cards">
+        <div class="card">
+           
+            <img src="https://images.unsplash.com/photo-1543874911-320748e4c335?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074" alt="Candi Prambanan">
+            <h3>Batik Kawung dari Yogyakarta</h3>
+            <p>Batik kawung adalah salah satu motif batik yang berasal dari Yogyakarta</p>
+
+            <div class="card-profile">
+                <p class="username">john doe</p>
+                <img src ="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=717" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="data:image/jpeg;base64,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" alt="Candi Prambanan">
+            <h3>Candi Prambanan</h3>
+            <p>Sebuah kompleks candi Hindu terbesar di Indonesia yang terletak di Yogyakarta.</p>
+            <div class="card-profile">
+                <p class="username">crazy killer123</p>
+                <img src ="https://i.pinimg.com/564x/30/86/7e/30867ea1e2cd826e5cf3e45f701cbabc.jpg" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="data:image/jpeg;base64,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" alt="Candi Borobudur">
+            <h3>Candi Borobudur</h3>
+            <p>Situs warisan dunia UNESCO yang merupakan candi Buddha terbesar di dunia.</p>
+            <div class="card-profile">
+                <p class="username">bakkekoko</p>
+                <img src ="https://i.pinimg.com/736x/a6/9d/e1/a69de1366a4771c8c15bdd195b613bba.jpg" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="Image/Rectangle 50.png" alt="Reog ponorogo">
+            <h3>Reog Ponorogo Tarian gagah Jawa Timur</h3>
+            <p>Bekas taman kerajaan yang memiliki arsitektur unik dan sejarah menarik.</p>
+            <div class="card-profile">
+                <p class="username">Arman8090</p>
+                <img src ="https://plus.unsplash.com/premium_photo-1689539137236-b68e436248de?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://cdn1.katadata.co.id/media/images/thumb/2021/09/29/Rumah_Joglo-2021_09_29-11_42_33_f0b90c7b14a7f22b2417ca18fcf3a128_960x640_thumb.jpg" alt="Keraton Yogyakarta">
+            <h3>Mengenal Rumah Joglo</h3>
+            <p>Istana resmi Sultan Yogyakarta yang juga berfungsi sebagai pusat kebudayaan Jawa.</p>
+            <div class="card-profile">
+                <p class="username">rusdi6967</p>
+                <img src ="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1143" alt="Profile Picture" class="profile-picture">
+            </div>
+            
+        </div>
+        <div class="card">
+            <img src="https://cdn1-production-images-kly.akamaized.net/aVdxPF-iwBPndjWMXhJGt2f0csQ=/1200x900/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/1007116/original/028577700_1443707050-Batik-Mega-Mendung.jpg" alt="Keraton Yogyakarta">
+            <h3>Batik Mega mendung</h3>
+            <p>Batik yang melambangkan ketenangan kesabaran dan harapan.</p>
+            <div class="card-profile">
+                <p class="username">jane doe</p>
+                <img src ="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="Profile Picture" class="profile-picture">
+            </div>
+            
+        </div>
+        <div class="card">
+            <img src="https://radarmukomuko.bacakoran.co/upload/ad92437c704e23cab3d2d967d837b537.jpg" alt="Keraton Yogyakarta">
+            <h3>Tari srimpi</h3>
+            <p>Tari Srimpi adalah tari klasik keraton yang mencerminkan kelembutan, keharmonisan, dan nilai adiluhung budaya Jawa.</p>
+            <div class="card-profile">
+                <p class="username">sadboy5050</p>
+                <img src ="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEii7ROppOS_HkurJbroPLNJhTXi5QasuMriQyzvmb9NuobpDlmRCkEkFLK09z9AJlVsN6GHKm1KNjhrO0SLNgD9x0L-s73Bw2b5sKhFUGl4jMsoxJ59wOT4r81KfK8g4b2SiMuf9UBdGhaL__MkiUSup-7cx6JoPtoObmBuOaM6dsj4uNp1tTT9VetS/s1250/foto%20pp%20wa%20sadboy.jpg" alt="Profile Picture" class="profile-picture">
+            </div>
+            
+        </div>
+    </div>
+    <div class="card-arrow">
+        <span class="arrow left"><img src="Image/Group 6.svg" alt="Arrow Left"></span>
+        <span class="arrow right"><img src="Image/Group 5.svg" alt="Arrow Right"></span>
+    </div>
+    </div>
+
+    <h3>Terbaru</h3>
+     <div class="Terbaru-cards-wrapper">
+    <div class="Terbaru-cards">
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Candi_Singosari_B.JPG" alt="candi singosari">
+            <h3>Candi Singosari: Jejak Kejayaan Kerajaan Kuno Jawa Timur</h3>
+            <p>Museum sejarah yang menampilkan perjuangan kemerdekaan Indonesia.</p>
+            <div class="card-profile">
+                <p class="username">jojo11</p>
+                <img src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsnvn6Zl8FVx_DgCDFnSPu9GVbSqiBQ_O1gOzrCKdekNEwBcROXJGk-Ne8G5FtfEFWN1w&usqp=CAU" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://asset.kompas.com/crops/VpXXfXOFR6F9T70pJ08HZZUjPOk=/0x0:0x0/750x500/data/photo/buku/63072e6009aaa.jpg" alt="tari jaipong">
+            <h3>Jaipong: Pesona Gerak Ceria dari Tanah Pasundan</h3>
+            <p>Tari Jaipong adalah tarian tradisional dari Jawa Barat yang terkenal dengan gerak nya yang energik dan dinamis</p>
+            <div class="card-profile">
+                <p class="username">Goblin2025</p>
+                <img src ="https://upload.wikimedia.org/wikipedia/commons/2/29/Kepala_Badan_Koordinasi_Penanaman_Modal_Bahlil_Lahadalia_%28cropped%29.jpg" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/01gf0aqdz8fsfn5b94s2hgpej8.jpg" alt="badak heuay">
+            <h3>Badak Heuay: Arsitektur Unik Rumah Adat Sunda</h3>
+            <p>Rumah tradisional Sunda di Jawa Barat dengan atap melengkung yang menyerupai badak sedang menguap, terbuat dari material alami seperti kayu dan bambu.</p>
+            <div class="card-profile">
+                <p class="username">Fanthech</p>
+                <img src ="https://images.unsplash.com/photo-1486326658981-ed68abe5868e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735" alt="Profile Picture" class="profile-picture">
+            </div>
+            </div>
+        <div class="card">
+            <img src="https://statik.tempo.co/data/2014/12/10/id_350822/350822_650.jpg" alt="cokek betawi">
+            <h3>Cokek Betawi: Tari dan Musik Rakyat Jakarta</h3>   
+            <p>Cokek adalah tarian khas Betawi yang diiringi musik Gambang Kromong. yang mengajak tamu untuk menari bersama dengan mengalungkan selendang.</p>
+            <div class="card-profile">
+                <p class="username">cinta budaya90</p>
+                <img src ="https://images.unsplash.com/photo-1544459500-bea8164a0d1b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Menari_Topeng_Malang.jpg/1200px-Menari_Topeng_Malang.jpg" alt="Keraton Yogyakarta">
+            <h3>Tari Topeng Malangan</h3>
+            <p>Tari yang menggunakan topeng sebagai bagian dari pertunjukan, sering kali menceritakan kisah-kisah rakyat.</p>
+            <div class="card-profile">
+                <p class="username">king zilong990</p>
+                <img src ="https://i.pinimg.com/originals/78/7e/21/787e215b813eb9cf40e643c3921de382.jpg" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQErS6Qjv61JrwH6sIn_DUjqIdRU1GlHbSICA&s" alt="Keraton Yogyakarta">
+            <h3>Batik Betawi: kain penuh warna</h3>
+            <p>Batik dengan pola yang unik dan berwarna cerah merah kuning dan hijau.</p>
+            <div class="card-profile">
+                <p class="username">tissk</p>
+                <img src ="https://plus.unsplash.com/premium_photo-1661963268465-6e586f17855c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://asset.kompas.com/crops/cLcSGdHvqUmZizgPp1nKDkoCmiQ=/149x66:1131x720/1200x800/data/photo/2021/04/21/6080375496677.jpg" alt="Keraton Yogyakarta">
+            <h3>Candi Penataran: Keagungan Majapahit yang Abadi di Blitar</h3>
+            <p>Candi Penataran adalah candi Hindu terbesar di Jawa Timur yang dibangun pada masa Majapahit.</p>
+            <div class="card-profile">
+                <p class="username">gedung70</p>
+                <img src ="https://plus.unsplash.com/premium_photo-1761471068577-d3c2357f6b56?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=711" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+    </div>
+    <div class="Terbaru-card-arrow">
+        <span class="panah kiri"><img src="Image/Group 6.svg" alt="Arrow kiri"></span>
+        <span class="panah kanan"><img src="Image/Group 5.svg" alt="Arrow kanan"></span>
+    </div>
+</div>
+</section>
+
+<footer>
+    <div class="footer-top-wrapper">
+        <div class="footer-column kontak">
+            <div class="footer-logo">
+                <img src="Image/Group 20.png" alt="Logo JAVA HERITAGE">
+            </div>
+            <h4>Kontak</h4>
+            <p class="contact-info">
+                <span class="icon">📍</span> Jl. Tanimbar No. 22, Kelurahan Kasin, Kecamatan Klojen, Kota Malang, Jawa Timur.
+            </p>
+            <p class="contact-info">
+                <span class="icon">📧</span> <a href="mailto:javaheritageid@gmail.com">javaheritageid@gmail.com</a>
+            </p>
+            <p class="contact-info">
+                <span class="icon">📞</span> +62 857 3069 2590
+            </p>
+        </div>
+
+        <div class="footer-column beranda">
+            <h4>Beranda</h4>
+            <ul>
+                <li><a href="#">Pentingnya warisan budaya</a></li>
+                <li><a href="#">Profil</a></li>
+                <li><a href="#">Highlight</a></li>
+                <li><a href="#">Kategori</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column jelajahi-links">
+            <h4>Jelajahi</h4>
+            <ul>
+                <li><a href="#">Artikel</a></li>
+                <li><a href="#">Ulasan</a></li>
+                <li><a href="#">Pencarian</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column galeri-links">
+            <h4>Galeri</h4>
+            <ul>
+                <li><a href="#">Foto-foto warisan budaya</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column tentang-kami">
+            <h4>Tentang Kami</h4>
+            <ul>
+                <li><a href="#">Visi dan Misi</a></li>
+                <li><a href="#">Tujuan</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column social-media">
+            <h4>Social Media</h4>
+            <ul>
+                <li><a href="#"><img src="Image/instagram.svg" alt="Instagram" class="social-icon"></a></li>
+                <li><a href="#"><img src="Image/youtube.svg" alt="Youtube" class="social-icon"></a></li>
+                <li><a href="#"><img src="Image/Facebook.svg" alt="Facebook" class="social-icon"></a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2024 JAVA HERITAGE. All rights reserved.</p>
+        <a href="#" class="login-admin">Login Admin</a>
+    </div>
+</footer>
+</body>
+</html>

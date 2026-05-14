@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Editor Artikel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+      <link rel="stylesheet" href="editartikel.css">  
+</head>
+<body>
+
+    <div class="container">
+        
+        <main class="main-content">
+            <div class="top-bar-wrap">
+                <header class="top-bar">
+                    <div class="dashboard-title">Dashboard</div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Cari">
+                    </div>
+                    <div class="user-info">
+                        <i class="fas fa-bell"></i>
+                        <div class="user-avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Un279BHJ-jXPjas98jUJm4ZDcHkfIUyolQ&s" alt="Avatar">
+                        </div>
+                        <span>Taffware</span>
+                    </div>
+                </header>
+            </div>
+            
+            <div class="editor-card">
+                
+                <div class="editor-toolbar">
+                    
+                    <div class="toolbar-group">
+                        <i class="fas fa-undo toolbar-icon"></i>
+                        <i class="fas fa-redo toolbar-icon"></i>
+                        <span class="separator"></span>
+                        <div class="toolbar-select">
+                            <select>
+                                <option>Times New Roman</option>
+                                <option>Arial</option>
+                                <option selected>Inter</option>
+                                <option>Nunito</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-select">
+                            <select>
+                                <option>10</option>
+                                <option selected>12</option>
+                                <option>14</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="toolbar-group">
+                        <i class="fas fa-bold toolbar-icon"></i>
+                        <i class="fas fa-italic toolbar-icon"></i>
+                        <i class="fas fa-underline toolbar-icon"></i>
+                        <i class="fas fa-strikethrough toolbar-icon"></i>
+                        <i class="fas fa-highlighter toolbar-icon"></i>
+                    </div>
+                    
+                    <div class="toolbar-group">
+                        <i class="fas fa-align-left toolbar-icon"></i>
+                        <i class="fas fa-align-center toolbar-icon"></i>
+                        <i class="fas fa-align-right toolbar-icon"></i>
+                        <i class="fas fa-align-justify toolbar-icon"></i>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <i class="fas fa-list-ul toolbar-icon"></i>
+                        <i class="fas fa-list-ol toolbar-icon"></i>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <div class="color-picker toolbar-icon">
+                            <i class="fas fa-fill-drip" style="color: #ff6e00;"></i> 
+                        </div>
+                        <i class="fas fa-pencil-alt toolbar-icon"></i> <i class="fas fa-link toolbar-icon"></i>
+                        <i class="fas fa-image toolbar-icon"></i>
+                    </div>
+                    
+                    <div class="toolbar-group">
+                        <a href="artikeladmin.html"><button type="button" class="save-button-toolbar">Simpan</button></a>
+                    </div>
+
+                </div>
+                
+                <div class="editor-content" contenteditable="true">
+                    <h3>Pengertian</h3>
+                    <p>Candi Singasari pertama kali <span class="highlight">diperkenalkan oleh Nicolaus Engelhard, seorang berkebangsaan Belanda, pada tahun 1803. Sejak saat itu, candi ini menarik perhatian banyak orang Eropa, dan beberapa arca dari candi dipindahkan ke Belanda.</span></p>
+                    <p>Pembahasan awal mengenai candi ini ditulis dalam buku berjudul *Beschrijving van Tjandi Singasari, en De Wolkenstoorneden van Penataran* pada tahun 1809 oleh J.L.A. Brondes, H.L. Leydie Melville, dan J. Kneebel. Dalam buku ini disebutkan bahwa pembangunan candi diserahkan kepada Patih Vinothana atas perintah Tribhuwanatunggadewi Maharajasya Jayanegisyuwardhani.</p>
+                    <p>Candi ini pernah dipugar oleh pemerintah Belanda pada tahun 1930-an dan secara spesifik oleh Oudheidkundige Dienst pada tahun 1934-1937 untuk perbaikan bagian atapnya. Namun, pemugaran tersebut belum sepenuhnya selesai.</p>
+                    <p>Saat ini, Candi Singasari berada di bawah pengelolaan Museum dan Cagar Budaya, Kementerian Kebudayaan.</p>
+                </div>
+            </div>
+            
+            <script>
+                // Script Sederhana untuk menandai ikon sebagai 'active' saat diklik
+                document.querySelectorAll('.toolbar-icon').forEach(icon => {
+                    icon.addEventListener('click', function() {
+                        // Toggle active class (kecuali untuk ikon yang seharusnya tidak toggle, seperti Undo/Redo/Simpan)
+                        if (!this.classList.contains('fa-undo') && 
+                            !this.classList.contains('fa-redo') && 
+                            !this.classList.contains('fa-fill-drip') && /* Jangan toggle warna teks */
+                            !this.classList.contains('fa-pencil-alt') && /* Jangan toggle pen (highlight) */
+                            !this.classList.contains('fa-link') && /* Jangan toggle link */
+                            !this.classList.contains('fa-image') && /* Jangan toggle image */
+                            !this.closest('.toolbar-group').querySelector('.save-button-toolbar')) {
+                            this.classList.toggle('active');
+                        }
+                    });
+                });
+            </script>
+        </main>
+    </div>
+</body>
+</html>

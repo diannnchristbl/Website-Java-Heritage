@@ -1,0 +1,746 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.6;
+    background-color: #fbfdff;
+    color: #212427;
+    font-size: 18px;
+    margin: 0; 
+    padding: 0; 
+}
+
+
+h2, h3 {
+    font-family: 'Golos Text', sans-serif;
+    color: #1b1b1b;
+    
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px 5%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-size: 16px;
+}
+
+
+.logo img {
+    height: 35px;
+    width: auto;
+}
+
+nav .navbar ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav .navbar ul li {
+    margin-left: 20px;
+}
+
+nav .navbar ul li a {
+    padding: 8px 10px;
+    transition: color 0.3s;
+    font-weight: 600;
+}
+
+nav .navbar ul li a:hover {
+    color: #FF7F54; 
+}
+
+.btn-signup button {
+    background: linear-gradient(45deg, #F72B2B, #FF7F50);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s;
+    margin-left: 30px;
+}
+
+.btn-signup button:hover {
+    background-color: #FF7F54;
+}
+
+.judul {
+    text-align: center;
+     font-family: 'Golos Text', sans-serif;
+     font-style: bold;
+     margin-top: 15px;
+     border-bottom: 2px solid #F72B2B;
+     max-width: 1280px;
+     width: 70%;
+     margin-left: auto;
+     margin-right: auto;
+     padding-bottom: 20px;
+}
+.artikel-konten {
+    /* Tentukan lebar artikel Anda di sini. Ini akan menjadi lebar acuan. */
+    max-width: 1280px; /* Ganti dengan lebar yang Anda inginkan, misalnya 75% atau 800px */
+    width: 100%;
+    margin: 0 auto; /* Opsional: untuk menengahkan seluruh konten artikel */
+    padding: 0 20px; /* Opsional: untuk memberi sedikit padding di sisi kiri/kanan halaman */
+}
+.gambar img {
+
+    display: block;
+    max-width: 1920px;
+    width: 100%;
+    max-height: 400px;
+    min-height: 200px;
+    height: auto; 
+    object-fit: cover; 
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.gambar {
+    align-items: center;
+    text-align: center;
+    margin-top: 40px;
+}
+.publish-info-container {
+    display: flex; /* Mengatur semua anak div menjadi sebaris */
+    align-items: center; /* Menyusun secara vertikal di tengah */
+    padding: 10px 20px; /* Padding untuk jarak dari tepi */
+    /* background-color: #f9f9f9;  Opsional: latar belakang untuk melihat area */
+    border-bottom: 1px solid #eee; /* Garis bawah pemisah (jika diinginkan) */
+    margin-top: 10px; /* Jarak dari elemen sebelumnya */
+}
+
+/* Gaya untuk detail penulis (Oleh: Fynne rizz) */
+.author-details {
+    display: flex; /* Untuk membuat "Oleh:" dan nama penulis sebaris */
+    align-items: baseline; /* Menyelaraskan teks secara vertikal */
+    margin-right: 20px; /* Jarak dari garis pemisah */
+    padding-right: 20px; /* Padding kanan untuk jarak dari garis */
+    border-right: 1px solid #ccc; /* Garis vertikal pemisah */
+}
+
+.author-details .label-oleh {
+    color: #FF5722; /* Warna oranye seperti di Gambar 2 */
+    font-weight: bold;
+    margin: 0; /* Hapus margin default p */
+    padding-right: 5px; /* Jarak antara "Oleh:" dan nama penulis */
+    white-space: nowrap; /* Mencegah "Oleh:" pindah baris */
+}
+
+.author-details .author-name {
+    margin: 0; /* Hapus margin default p */
+    font-weight: normal;
+    white-space: nowrap; /* Mencegah nama penulis pindah baris */
+}
+
+/* Gaya untuk detail tanggal publikasi */
+.date-details {
+    flex-grow: 1; /* Agar tanggal mengambil ruang yang tersisa, mendorong ikon ke kanan */
+    display: flex; /* Untuk membuat tanggal dan tahun sebaris */
+    align-items: baseline; /* Menyelaraskan teks secara vertikal */
+}
+
+.date-details p {
+    margin: 0; /* Hapus margin default p */
+    padding-right: 5px; /* Jarak antara tanggal dan tahun */
+    white-space: nowrap; /* Mencegah tanggal/tahun pindah baris */
+}
+
+/* Gaya untuk ikon aksi */
+.action-icons {
+    display: flex;
+    gap: 10px; /* Jarak antar tombol ikon */
+}
+
+.action-icons button {
+    background-color: transparent; /* Latar belakang transparan */
+    border: 1px solid #ccc; /* Border abu-abu */
+    border-radius: 50%; /* Bentuk lingkaran */
+    width: 30px; /* Ukuran tombol */
+    height: 30px; /* Ukuran tombol */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px; /* Ukuran ikon di dalamnya */
+    color: #555; /* Warna ikon */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1); /* Sedikit bayangan */
+}
+
+.action-icons button:hover {
+    background-color: #eee;
+}
+.article-content h2{
+    margin:auto;
+    padding-top: 35px;
+    padding-bottom: 20px;
+}
+.article-content p{
+    color: #292929;
+   margin-top: -10px;
+   text-align: justify;
+   justify-content: left;
+}
+.article-content h3 {
+    margin-bottom: 20px;
+    padding-top: 30px;
+}
+.piw {
+    margin-top: 5px; 
+    padding-left: 20px;
+    overflow: hidden; 
+}
+.gambar-sebelah-card {
+    float: right;
+    width: 35%; 
+    margin-left: 20px;
+    background-color: #ffffff;
+
+}
+.gambar-sebelah-card img {
+    max-width: 350px;
+    display: block;
+    width: 100%; 
+    height: 250px;
+    margin-right: 20px; 
+    margin-bottom: 10px;
+    border-radius: 8px;
+   object-fit: cover;
+}
+
+/* --- Bagian Container Komentar Baru (Tambah Komentar) --- */
+.comment-container {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    margin: 20px auto; 
+}
+
+/* --- Penyesuaian pada .comment-box (Kontainer Textarea dan Kontrol) --- */
+.comment-box {
+    flex-grow: 1; /* Agar mengisi sisa ruang setelah avatar */
+    display: flex;
+    flex-direction: column;
+}
+
+.comment-box textarea {
+    width: 100%;
+    min-height: 100px; 
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    resize: none;
+    font-size: 14px;
+    font-family: 'nunito sans',sans-serif;
+}
+.user-avatar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; 
+    object-fit: cover; 
+}
+/* --- Penyesuaian pada .controls-area (Wadah Tombol) --- */
+.controls-area {
+    display: flex;
+    justify-content: space-between; /* Menarik tombol Kirim ke kanan, tombol atribut ke kiri */
+    align-items: center; /* Menyusun secara vertikal di tengah */
+    margin-top: 10px;
+}
+
+.komen-atribut {
+    display: flex;
+    gap: 10px;
+}
+
+.send-button {
+    background-color: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* --- Penyesuaian pada Tombol Aksi Umum --- */
+.controls-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* --- Penyesuaian Wadah Tombol Oranye --- */
+.komen-atribut {
+    display: flex;
+    gap: 10px;
+    margin-left: -50px;
+}
+
+/* --- Gaya Dasar Tombol Aksi (Emoji & Link) --- */
+.action-button {
+    width: 50px;
+    height: 32px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease;
+    gap: 10px;
+}
+
+/* --- Warna Khusus untuk Tombol Emoji (Oranye) --- */
+.emoji-button {
+    background-color: #ff8c4a;
+    color: white;
+}
+
+.emoji-button:hover {
+    background-color: #ff7826;
+}
+
+/* --- Warna Khusus untuk Tombol Link (Oranye) --- */
+.link-button {
+    background-color: #ff8c4a;
+    color: white;
+}
+
+.link-button:hover {
+    background-color: #ff7826;
+}
+
+/* --- Bagian Daftar Komentar (Sesi-komen) --- */
+
+.Sesi-komen {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    
+}
+
+.jdul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.jdul h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#count {
+    font-weight: 700;
+    background-color: #f75d34;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* Struktur Komentar Individu */
+.isi-komen1 {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.comment-item {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    
+}
+
+.comment-header .avatar img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ccc;
+}
+
+.user-info {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 14px;
+}
+
+.username {
+    font-weight: 600;
+    color: #151515;
+}
+
+.timestamp {
+    color: #999;
+}
+
+.comment-text {
+    margin: -10px 0 8px 46px; 
+    font-size: 15px;
+    line-height: 1.5;
+    color: #444;
+}
+
+.comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: 46px; /* Indentasi untuk area aksi */
+    font-size: 14px;
+    color: #777;
+}
+
+.reply-button {
+    max-width: 55px;
+    max-height: 30px;
+    width: 100%;
+    height: auto;
+    background: #FF7F54;
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.reply-button:hover {
+    text-decoration: underline;
+}
+
+.action-icon {
+    cursor: pointer;
+}
+
+.action-count {
+    margin-right: 0px;
+    font-weight: 700;
+}
+
+.fa-thumbs-up, .fa-thumbs-down {
+    color: #7e7e7e;
+    margin-right: 0px;
+}
+.Artikel-relevan-container1 {
+    background-color: #fbfdff;
+    padding-top: 0px;
+    padding-bottom: 50px;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: center;
+    margin-right: 150px;
+}
+.card-wrap {
+ display: grid;
+ grid-template-columns: 1fr 1fr ;  
+ gap: 50px;
+ margin-left: 220px;
+ margin-bottom: 50px;
+ align-items: center;
+}
+.artikel-card {
+     max-width: 394px;
+    width:100%;
+}
+.artikel-cards {
+     max-width: 250px;
+    width:100%;
+    font-size: 10px;
+}
+.artikel-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.artikel-cards p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.artikel-card h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.picture1 img{
+    max-width: 370px;
+    max-height: 197px;
+    min-height: 97px;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    align-items: center;
+    border-radius: 8px;
+}
+.cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-left: 50px;
+    margin-bottom: 10px;
+    gap: 20px;
+}
+.picture img{
+    max-width: 250px;
+    max-height: 140px;
+    min-height: 60px;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    align-items: center;
+    border-radius: 5px;
+}
+.title {
+    margin-top: 75px;
+    margin-left: 220px;
+    border-bottom: 2px solid #5a5a5a;
+    max-width: 830px;
+    width: 100%
+}
+.title h1 {
+    margin-top: 70px;
+}
+footer {
+    background-color: white;
+    color: #333;
+    padding: 30px 5%;
+    border-top: 1px solid #ddd;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    text-size-adjust: 12px;
+    max-width: 1920px;
+    width: auto;
+    
+}
+
+.footer-top-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 40px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.footer-logo img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-column h4 {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 1.1em;
+    color: black;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #FF7F54;
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.footer-column a {
+    color: #666;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #FF7F54;
+}
+
+.footer-column.kontak {
+    flex: 1.5;
+    max-width: 300px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.contact-info .icon {
+    font-size: 1.2em;
+    margin-right: 10px;
+    line-height: 1.5;
+}
+
+.footer-column.social-media ul {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-column.social-media ul li {
+    margin-bottom: 0;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.login-admin {
+    background-color: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.login-admin:hover {
+    background-color: #111;
+}
+
+@media (max-width: 992px) {
+    .footer-top-wrapper {
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    .footer-column {
+        flex: 0 1 calc(50% - 20px);
+        margin-bottom: 20px;
+    }
+    .footer-column.kontak {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-top-wrapper {
+        flex-direction: column;
+    }
+    .footer-column {
+        flex: 1 1 100%;
+        min-width: auto;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .login-admin {
+        order: -1;
+    }
+}
+
+.jelajahi > .card {
+    margin: 15px auto;
+    width: calc((100% - 90px) / 4);
+}
+
+
+@media (max-width: 992px) {
+    header {
+        padding: 10px 3%;
+    }
+
+    .Populer-cards,
+    .Terbaru-cards {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: row;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav .navbar ul {
+        flex-direction: row;
+    }
+
+    nav .navbar ul li {
+        margin: 5px 0;
+    }
+
+    .Populer-cards,
+    .Terbaru-cards {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+.bg {
+    background-color: #fcfcfc;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  margin-top: 118px;
+  box-shadow: 10px -2px 5.5px rgba(0, 0, 0, 0.1);
+}
+.avatar {
+    margin-top: 15px;
+}

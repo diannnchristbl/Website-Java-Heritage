@@ -1,0 +1,117 @@
+:root {
+            --primary-color: #e07a5f;
+            --secondary-color: #2b2d42;
+            --light-color: #edf2f4;
+            --text-dark: #212427;
+            --text-light: #f9f9f9;
+            --box-shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --box-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --gradient-start: #ff8c6d;
+            --gradient-end: #e07a5f;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: var(--light-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #cc6c51;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            text-align: center;
+        }
+        
+        /* HEADER/NAVBAR - DISESUAIKAN UNTUK MENGGESER LINK KE KANAN */
+        header {
+            background-color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            box-shadow: var(--box-shadow-medium);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--text-dark);
+            font-size: 1.5em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            /* Tambahkan sedikit ruang di kanan logo untuk memisahkan */
+            margin-right: 30px; 
+        }
+
+        .nav-links {
+            /* Membuat nav-links mengambil sisa ruang yang fleksibel di tengah */
+            display: flex;
+            align-items: center;
+            flex-grow: 1; /* Agar nav-links mengambil ruang sebanyak mungkin */
+            justify-content: flex-end; /* Memindahkan link ke kanan (dekat tombol Daftar) */
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 30px; /* Menambah jarak antar link */
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Tombol Daftar/Gradient */
+        .btn-gradient {
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 8px 20px;
+            text-decoration: none;
+            border-radius: 20px;
+            display: inline-block;
+            transition: opacity 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(224, 122, 95, 0.4);
+            margin-left: 30px; /* Tambahkan jarak dari link navigasi */
+        }
+        .btn-gradient:hover {
+            opacity: 0.9;
+        }
+        
+        /* HERO SECTION */
